@@ -107,4 +107,32 @@ class Issue(models.Model):
         verbose_name_plural = 'issues'
         verbose_name = 'issue'
 
+class IssueActivity(models.Model):
+    issue = models.ForeignKey(
+        Issue,
+        on_delete=models.CASCADE,
+        related_name='activities',
+    )
+
+    actor = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name='actors',
+    )
+
+    field_changes = models.CharField(max_length=50)
+    old_value = models.CharField(max_length=50, blank=True, null=True)
+    new_value = models.CharField(max_length=50, blank=True, null=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        actor_name = self.actor.username if self.actor else "Sistema"
+        return f"{actor_name}: {self.field_changes} - {self.new_value}"
+
+    class Meta:
+        db_table = 'issue_activities'
+        verbose_name_plural = 'issue_activities'
+        verbose_name = 'issue_activity'
+        ordering = ('-created_at',)
+
 
