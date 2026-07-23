@@ -1,6 +1,7 @@
 from django.db import models
 from workspaces.models import Workspace
 from django.conf import settings
+from cloudinary.models import CloudinaryField
 
 # Create your models here.
 class Project(models.Model):
@@ -98,6 +99,12 @@ class Issue(models.Model):
         related_name='sub_issues',
     )
 
+    tags = models.ManyToManyField(
+        Tag,
+        blank=True,
+        related_name='issues'
+    )
+
     due_date = models.DateField(blank=True, null=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
@@ -134,5 +141,24 @@ class IssueActivity(models.Model):
         verbose_name_plural = 'issue_activities'
         verbose_name = 'issue_activity'
         ordering = ('-created_at',)
+
+class Attachment(models.Model):
+    issue = models.ForeignKey(
+        Issue,
+        on_delete=models.CASCADE,
+        related_name='attachments'
+    )
+    uploader = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        related_name='attachments'
+    )
+    file = CloudinaryField('file', folder='attachments')
+    uploaded_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"Archivo para Issue #{self.issue.id}"
+
 
 
