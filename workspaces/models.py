@@ -38,7 +38,7 @@ class WorkspaceMember(models.Model):
     workspace = models.ForeignKey(
         Workspace,
         on_delete=models.CASCADE,
-        related_name='members',
+        related_name='workspace_members',
     )
 
     role = models.CharField(
