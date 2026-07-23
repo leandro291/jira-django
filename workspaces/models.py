@@ -1,5 +1,5 @@
 from django.db import models
-from django.conf import settings #Tercera forma
+from django.conf import settings
 
 # Create your models here.
 class Workspace(models.Model):
