@@ -1,12 +1,33 @@
 from django.db import models
-from workspaces.models import Workspace
 from django.conf import settings
 from cloudinary.models import CloudinaryField
+from django.utils import timezone
+
+class SoftDeleteManager(models.Manager):
+    def get_queryset(self):
+        return super().get_queryset().filter(deleted_at__isnull=True)
+
+class SoftDeleteModel(models.Model):
+    deleted_at = models.DateTimeField(blank=True, null=True)
+
+    objects = SoftDeleteManager()
+    all_objects = models.Manager()
+
+    class Meta:
+        abstract = True
+
+    def soft_delete(self):
+        self.deleted_at = timezone.now()
+        self.save()
+
+    def restore(self):
+        self.deleted_at = None
+        self.save()
 
 # Create your models here.
-class Project(models.Model):
+class Project(SoftDeleteModel):
     workspace = models.ForeignKey(
-        Workspace,
+        'workspaces.Workspace',
         on_delete=models.CASCADE,
         related_name='projects',
     )
@@ -25,7 +46,7 @@ class Project(models.Model):
 
 class Tag(models.Model):
     workspace = models.ForeignKey(
-        Workspace,
+        'workspaces.Workspace',
         on_delete=models.CASCADE,
         related_name='tags',
     )
@@ -42,7 +63,7 @@ class Tag(models.Model):
         verbose_name_plural = 'tags'
         verbose_name = 'tag'
 
-class Issue(models.Model):
+class Issue(SoftDeleteModel):
 
     class Status(models.TextChoices):
         BACKLOG = 'BACKLOG', 'Backlog'
