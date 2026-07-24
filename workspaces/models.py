@@ -1,8 +1,9 @@
 from django.db import models
 from django.conf import settings
+from projects.models import SoftDeleteModel
 
 # Create your models here.
-class Workspace(models.Model):
+class Workspace(SoftDeleteModel):
     name = models.CharField(max_length=100)
     slug = models.SlugField(max_length=100, unique=True)
     created_at = models.DateTimeField(auto_now_add=True)
