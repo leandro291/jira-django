@@ -56,6 +56,7 @@ INSTALLED_APPS = [
 
     # Installed
     'cloudinary',
+    'rest_framework',
 ]
 
 MIDDLEWARE = [
