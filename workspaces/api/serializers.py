@@ -10,9 +10,7 @@ class WorkspaceWriteSerializer(ModelSerializer):
 
     def create(self, validated_data):
         if 'slug' not in validated_data:
-            slug = validated_data.pop('slug')
-            slug = slugify(validated_data['name'])
-            validated_data['slug'] = slug
+            validated_data['slug'] = slugify(validated_data['name'])
 
         return self.Meta.model.objects.create(**validated_data)
 
