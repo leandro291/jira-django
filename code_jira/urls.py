@@ -26,6 +26,7 @@ from workspaces.api.router import router_workspaces
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('api/', include(router_workspaces.urls), name='workspaces'),
+    path('api/', include('users.api.router'), name='users'),
     path('api/schema/', SpectacularAPIView.as_view(), name='schema'),
     path('api/schema/redoc/', SpectacularRedocView.as_view(url_name='schema'), name='redoc'),
     path('api/schema/swagger/', SpectacularSwaggerView.as_view(url_name='schema'), name='swagger-ui'),
